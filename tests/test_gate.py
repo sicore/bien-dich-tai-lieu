@@ -1,0 +1,19 @@
+from pathlib import Path
+import unittest
+from scripts.flow import digest
+from scripts.gate import validate
+
+
+class Gates(unittest.TestCase):
+    def test_limits(self):
+        p = Path(__file__)
+        r = dict(source=digest(p), product=digest(p), executor='A', auditor='B',
+                 checks={f'Q{i:02}':'example' for i in range(1,9)},
+                 critical=0, major=0, minor=0, warning=0, exceptions=[], tickets=[])
+        validate(r,p,p,True)
+        for change in [dict(product='x'),dict(auditor='A'),dict(major=1),
+                       dict(critical=1),dict(checks={}),dict(minor=4),dict(warning=1)]:
+            self.assertRaises((ValueError,KeyError),validate,r|change,p,p)
+        r.update(minor=3,tickets=['1','2','3'])
+        validate(r,p,p)
+        self.assertRaises(ValueError,validate,r,p,p,True)

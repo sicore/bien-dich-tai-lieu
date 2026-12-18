@@ -6,3 +6,4 @@ test_recovery (test_flow.Workflow.test_recovery) ... ok
 Ran 3 tests in 0.016s
 
 OK
+Restored GitHub sgk-audit-10956a3 6981eae33c16af1ec22e63e52a84adf27dcec9ee into clean clone, 3 tests OK, phase 3.

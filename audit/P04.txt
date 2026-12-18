@@ -1,0 +1,9 @@
+test_lesson (test_flow.Workflow.test_lesson) ... ok
+test_order (test_flow.Workflow.test_order) ... ok
+test_recovery (test_flow.Workflow.test_recovery) ... ok
+test_limits (test_gate.Gates.test_limits) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.009s
+
+OK
