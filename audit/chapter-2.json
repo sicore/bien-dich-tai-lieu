@@ -1,0 +1,39 @@
+{
+  "task": "P08-L4-Chapter-I-02",
+  "chapter": 1,
+  "auditor": "governance-independent",
+  "policy": "v1.0",
+  "time": "2026-12-18T04:47:54.395720+00:00",
+  "revision": "c4a6c87b0da19917f27008ff689a5faf88ecf4b9",
+  "checkpoint": "5e36ca0a8d8d70a2825bfdabfc0c234168a1ee3d71b808dc90fd2946b560e173",
+  "source": "3c24d4904b3ba244d2ca69aeafb565df2e7416a6d0d4ab2fdf1618e3116e0da2",
+  "locks": [
+    {
+      "lesson": 1,
+      "proof": "audit/94a03288efa76647deacfe2db1ca35ca79c6163f7174488a61ba65cccd33af88.proof",
+      "sha256": "94a03288efa76647deacfe2db1ca35ca79c6163f7174488a61ba65cccd33af88",
+      "product": "0a4ea4e5bc9fd79637a7d0d2a854fced425a0906aa36b09c040cf8f3e41f8b65"
+    },
+    {
+      "lesson": 2,
+      "proof": "audit/d716d082fe08239c0668252707181222e1c5a8d55ab075ce19f7321789d8066f.proof",
+      "sha256": "d716d082fe08239c0668252707181222e1c5a8d55ab075ce19f7321789d8066f",
+      "product": "0a4ea4e5bc9fd79637a7d0d2a854fced425a0906aa36b09c040cf8f3e41f8b65"
+    }
+  ],
+  "verdict": "PASS",
+  "scope": "Local supervised pilot Chapter I governance only. Release and production not approved.",
+  "tests": [
+    "8/8 unit tests passed",
+    "Both lock records replayed and validated against matching local DOCX and PDF bytes",
+    "Wrong P02 log barred for P08\u201310 on persisted event path",
+    "Whitespace self-review and FAIL evidence rejected independently",
+    "Missing chapter approval blocks lesson 3",
+    "Source pin and retry limits enforced on submission and replay by inspection"
+  ],
+  "limitations": [
+    "Role names are declared, not authenticated. Production requires protected approval channels and immutable audit storage.",
+    "Q evidence uses free text, requiring manual independent review. Deny explicit negative verdicts and bind approval-file hashes for production.",
+    "External textbook backups not verified."
+  ]
+}

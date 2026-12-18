@@ -7,16 +7,17 @@ from scripts.gate import validate
 class Gates(unittest.TestCase):
     def test_limits(self):
         p = Path(__file__)
-        r = dict(source=digest(p), product=digest(p), executor='A', auditor='B',
+        q = Path('AGENTS.md')
+        r = dict(policy='v1.0', verdict='PASS', source=digest(p), product=digest(q), executor='A', auditor='B',
                  checks={f'Q{i:02}':'example' for i in range(1,9)},
                  critical=0, major=0, minor=0, warning=0, exceptions=[], tickets=[])
-        validate(r,p,p,True)
-        for change in [dict(checks={'Q01':'FAIL'}),dict(auditor='A '),dict(product='x'),dict(auditor='A'),dict(major=1),
+        validate(r,p,q,True)
+        for change in [dict(checks={'Q01':'FAIL'}),dict(auditor='A '),dict(verdict='FAIL'),dict(product='x'),dict(auditor='A'),dict(major=1),
                        dict(critical=1),dict(checks={}),dict(minor=4),dict(warning=1)]:
-            self.assertRaises((ValueError,KeyError),validate,r|change,p,p)
+            self.assertRaises((ValueError,KeyError),validate,r|change,p,q)
         r.update(minor=3,tickets=['1','2','3'])
-        validate(r,p,p)
-        self.assertRaises(ValueError,validate,r,p,p,True)
+        validate(r,p,q)
+        self.assertRaises(ValueError,validate,r,p,q,True)
 
     def test_permissions(self):
         from scripts.manage import attempt

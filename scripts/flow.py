@@ -71,6 +71,13 @@ def replay(root=ROOT):
         evidence(root,event["action"],event["number"],proof,index)
         state = transition(state, event['action'], event['number'], proof)
         require(state == event['state'], 'State mismatch')
+        # The first chapter boundary was recorded before approval hashes.
+        expected = approvals(root,event['action'],event['number'])
+        if index == 15 and 'approvals' not in event:
+            require(expected=={'audit/chapter-2.json':'e90cb8fd9b888cdefea46bfd412858ba9ca03e8f121125d85338b7c145305984'}, 'Legacy approval changed')
+        else:
+            require(event.get('approvals',{}) == expected,
+                'Approval changed')
         previous = digest(path)
     return state, previous
 
@@ -84,6 +91,7 @@ def record(action, number, proof, root=ROOT):
     event = dict(previous=prev, action=action, number=number, proof=proof,
                  sha256=digest(root/proof) if proof else None, state=result,
                  time=datetime.now(timezone.utc).isoformat())
+    event['approvals'] = approvals(root,action,number)
     store(root/'state', f'{index:04}.json', json.dumps(event, indent=2).encode())
     return result
 
@@ -126,9 +134,27 @@ def evidence(root, action, number, proof, index):
                 and all(report[k]==v for k,v in submitted.items()), 'Bad evidence')
         require(report['auditor']=='L2-independent' and report['executor']=='translation-team',
                 'Unexpected role')
+        if 'verdict' not in report:
+            # Legacy v1 reports have a separate signed-off L4 inventory.
+            review = json.loads((root/'audit/chapter-2.json').read_bytes())
+            require(number <= 2 and review['verdict']=='PASS' and any(
+                entry['lesson']==number and entry['sha256']==digest(root/proof)
+                for entry in review['locks']), 'Unverified legacy review')
+        else:
+            require(report['verdict']=='PASS', 'Failed review')
         review_checks(report)
     if action=='start' and number in (3,8,11,13,15,18,21,24):
         l4 = json.loads((root/f'audit/chapter-{number-1}.json').read_bytes())
         require(l4['checkpoint']==digest(root/'state'/f'{index-1:04}.json')
                 and l4['verdict']=='PASS' and l4['auditor']=='governance-independent',
                 'Chapter blocked')
+
+
+def approvals(root, action, number):
+    if action == 'complete' and number >= 8:
+        name = f'audit/P{number:02}-approval.json'
+    elif action == 'start' and number in (3,8,11,13,15,18,21,24):
+        name = f'audit/chapter-{number-1}.json'
+    else:
+        return {}
+    return {name:digest(root/name)}
