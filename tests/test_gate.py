@@ -34,3 +34,30 @@ class Gates(unittest.TestCase):
         from scripts.flow import replay
         self.assertEqual(dashboard(ROOT)['state'],replay()[0])
         self.assertEqual(dashboard(ROOT)['gate2'],'UNVERIFIED')
+
+    def test_interruption(self):
+        from scripts.manage import run, ROOT, dashboard, attempt
+        from scripts.flow import record
+        from tempfile import TemporaryDirectory
+        import shutil
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for name in ['scripts','audit','state','governance']:
+                shutil.copytree(ROOT/name,root/name)
+            for name in ['ROADMAP.md','AGENTS.md']:
+                shutil.copy(ROOT/name,root/name)
+            for p in (root/'state').glob('*.json'):
+                p.unlink()
+            for i in range(2,8):
+                record('complete',i,'audit/P02.txt',root)
+            run(root,'start',1)
+            self.assertRaises(ValueError,run,root,'start',2)
+            attempt(root,'tables','row',b'1')
+            self.assertRaises(ValueError,attempt,root,'tables','row',b'1')
+            file=root/'AGENTS.md'
+            run(root,'submit',1,file,file,file)
+            self.assertTrue(dashboard(root)['alert'])
+            file.write_text('changed')
+            self.assertRaises(ValueError,dashboard,root)
+            shutil.copy(ROOT/'AGENTS.md',file)
+            self.assertEqual(dashboard(root)['state']['stage'],'REVIEW')
