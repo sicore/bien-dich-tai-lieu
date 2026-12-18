@@ -1,0 +1,26 @@
+{
+  "lesson": 4,
+  "executor": "translation-team",
+  "auditor": "L2-independent",
+  "source": "3c24d4904b3ba244d2ca69aeafb565df2e7416a6d0d4ab2fdf1618e3116e0da2",
+  "product": "0a4ea4e5bc9fd79637a7d0d2a854fced425a0906aa36b09c040cf8f3e41f8b65",
+  "policy": "v1.0",
+  "time": "2026-12-18T04:49:46.190158+00:00",
+  "checks": {
+    "Q01": "Compared pages 22\u201325 to DOCX paragraphs 362\u2013438. Includes nationwide components, voltage levels, extra information, three practice tasks and both final activities.",
+    "Q02": "Sections I\u2013II in order. II.2 covers voltage and network components, II.3 covers loads. Fig 4.5 precedes question 3.",
+    "Q03": "Power grid, transmission and distribution, step-up and step-down transformer substations, monitoring and control, domestic and production loads follow source terminology.",
+    "Q04": "Five figures placed at source page positions. 4.1 A\u2013E, 4.2 source/grid/load, 4.3 plants and loads 1 to n, 4.4 symbol key and 4.5 left/right branches checked.",
+    "Q05": "No table. 500 kV, 1487 km, 3437 towers, 521 km, April 1992 and May 1994 dates match.",
+    "Q06": "Voltage classes at 1, 35, 220 kV and grid distinction at 110 kV correctly translated. Transformer voltage pairs verified through 0.4 and 6 kV branches.",
+    "Q07": "Compared R2 pp22\u201325 visually with original. All captions fit and all text stays within the relevant page.",
+    "Q08": "Digest matches R2 used for Lessons 1\u20133. Source hash unchanged."
+  },
+  "critical": 0,
+  "major": 0,
+  "minor": 0,
+  "warning": 0,
+  "exceptions": [],
+  "tickets": [],
+  "verdict": "PASS"
+}

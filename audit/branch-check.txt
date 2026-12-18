@@ -1,0 +1,6 @@
+Repository sicore/bien-dich-tai-lieu
+Branch sgk-audit-10956a3
+POST rulesets: HTTP 403 Resource not accessible by integration
+GET branches/sgk-audit-10956a3: protected=false
+PUT branches/sgk-audit-10956a3/protection: HTTP 403 Resource not accessible by integration
+Readback: protected=false. Effective rules lack deletion and non_fast_forward.

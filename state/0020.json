@@ -1,0 +1,15 @@
+{
+  "previous": "5d7724b594225691412408c9234c135d57a6659ffba71dcc37117663da11552d",
+  "action": "lock",
+  "number": 4,
+  "proof": "audit/1d3fbe9ed59273740fd68f84c83604ae80aec0b48b7728e584ef0216b8164c27.proof",
+  "sha256": "1d3fbe9ed59273740fd68f84c83604ae80aec0b48b7728e584ef0216b8164c27",
+  "state": {
+    "phase": 8,
+    "active": null,
+    "done": 4,
+    "stage": "READY"
+  },
+  "time": "2026-12-18T04:49:51.666506+00:00",
+  "approvals": {}
+}

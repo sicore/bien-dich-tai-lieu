@@ -15,3 +15,8 @@ Trong P08–09 dùng start N để mở một bài. Với bài đang mở, dùng
     python3 -B -m scripts.manage lock N --source "$PDF" --product "$DOCX" --proof report.json
 
 Lệnh pilot chỉ áp dụng P08. Ghi lại kết quả kiểm thử và commit mỗi checkpoint. Không đưa sách vào Git. Giao diện hiện dùng tệp và dòng lệnh. Vai trò do người vận hành cấp, chưa xác thực bằng danh tính bên ngoài. Lịch sử không tự chống được người sửa mã hoặc xoá sự kiện. Cần kiểm toán L4 và duyệt chủ dự án trước phát hành.
+
+## Kiểm tra nhánh GitHub
+Chạy `sh scripts/protect.sh` để kiểm tra hai quy tắc. Chỉ chạy `sh scripts/protect.sh --apply` bằng tài khoản GitHub CLI có quyền Administration: write trên sicore/bien-dich-tai-lieu. Quy tắc chỉ áp dụng cho refs/heads/sgk-audit-10956a3. Không nhập token vào hội thoại. Lệnh mặc định chỉ đọc.
+
+Báo cáo L2 mới cần thêm verdict bằng PASS, policy bằng v1.0, thời điểm time, lesson, executor bằng translation-team và auditor bằng L2-independent. Hai báo cáo cũ có mã băm đã xác minh trong hồ sơ L4 Chương I. Mọi thay đổi cần tạo bản mới. Chặn đưa vào vận hành khi chưa xác minh quyền và nơi lưu bằng chứng.
