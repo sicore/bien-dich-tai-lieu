@@ -28,3 +28,10 @@ class Pilot(unittest.TestCase):
         self.assertEqual(record['verdict'],'PASS')
         for lock in record['locks']:
             self.assertEqual(lock['sha256'],digest(ROOT/lock['proof']))
+
+    def test_no_production_without_readiness(self):
+        from scripts.flow import evidence
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as tmp:
+            self.assertRaises(ValueError,evidence,Path(tmp),'start',5,None,22)

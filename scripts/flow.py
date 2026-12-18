@@ -143,6 +143,14 @@ def evidence(root, action, number, proof, index):
         else:
             require(report['verdict']=='PASS', 'Failed review')
         review_checks(report)
+    if action=='start' and number==5:
+        path = root/'audit/P09-readiness.json'
+        require(path.exists(), 'P09 blocked: see P08 production blockers')
+        review = json.loads(path.read_bytes())
+        require(review['checkpoint']==digest(root/'state'/f'{index-1:04}.json')
+                and review['verdict']=='PASS' and review['auditor']=='governance-independent'
+                and all(review[k].strip() for k in ('protected_history','identities','restore_test','artifact')),
+                'Production readiness not verified')
     if action=='start' and number in (3,8,11,13,15,18,21,24):
         l4 = json.loads((root/f'audit/chapter-{number-1}.json').read_bytes())
         require(l4['checkpoint']==digest(root/'state'/f'{index-1:04}.json')
@@ -153,6 +161,8 @@ def evidence(root, action, number, proof, index):
 def approvals(root, action, number):
     if action == 'complete' and number >= 8:
         name = f'audit/P{number:02}-approval.json'
+    elif action == 'start' and number==5:
+        name = 'audit/P09-readiness.json'
     elif action == 'start' and number in (3,8,11,13,15,18,21,24):
         name = f'audit/chapter-{number-1}.json'
     else:

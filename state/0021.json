@@ -1,0 +1,17 @@
+{
+  "previous": "797057d24ccd4c42837c370309d3988ee4614f7eb5f532fbb502da4556b62378",
+  "action": "complete",
+  "number": 8,
+  "proof": "audit/P08.txt",
+  "sha256": "acf981ce806d84ca6a58300f7067992760a98b298708a9aaac4cbcf0e289625d",
+  "state": {
+    "phase": 9,
+    "active": null,
+    "done": 4,
+    "stage": "READY"
+  },
+  "time": "2026-12-18T04:50:33.947087+00:00",
+  "approvals": {
+    "audit/P08-approval.json": "c6ad2500654d463931987a4f8d032c8dc51f5fc9bc5bb9c03f2353b9478eda9f"
+  }
+}

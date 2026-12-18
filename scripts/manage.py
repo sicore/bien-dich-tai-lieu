@@ -76,8 +76,16 @@ def dashboard(root):
     plan = (root/'ROADMAP.md').read_text()
     key = f"| P{state['phase']:02} |"
     target = next((line for line in plan.splitlines() if line.startswith(key)), 'END')
-    return dict(state=state, checkpoint=head, target=target,
-                alert='Independent review required' if state['stage']=='REVIEW' else None,
+    blockers = []
+    if state['phase']==9 and state['done']==4 and not state['active']:
+        from scripts.flow import evidence
+        try:
+            evidence(root,'start',5,None,len(list((root/'state').glob('*.json')))+1)
+        except (ValueError,KeyError,OSError):
+            blockers = json.loads((root/'audit/P08-approval.json').read_bytes())['production_blockers']
+            state['stage']='BLOCKED'
+    return dict(state=state, checkpoint=head, target=target, blockers=blockers,
+                alert='Production blocked' if blockers else 'Independent review required' if state['stage']=='REVIEW' else None,
                 chapters=[dict(end=n,locked=state['done']>=n,
                                audit=(json.loads(path.read_bytes())['verdict'] if path.exists() else 'PENDING'))
                           for n in (2,7,10,12,14,17,20,23,26)

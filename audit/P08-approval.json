@@ -1,0 +1,54 @@
+{
+  "phase": 8,
+  "checkpoint": "797057d24ccd4c42837c370309d3988ee4614f7eb5f532fbb502da4556b62378",
+  "result": "PASS",
+  "L4": "Independent local pilot assessment: verified 4/4 L1 inventories, review thresholds, proof and document hashes, 20 illustrated positions, replay and Chapter I reassessment. 8 local tests passed. No production or release approval.",
+  "auditor": "governance-independent",
+  "policy": "v1.0",
+  "time": "2026-12-18T04:50:22.674530+00:00",
+  "source": "3c24d4904b3ba244d2ca69aeafb565df2e7416a6d0d4ab2fdf1618e3116e0da2",
+  "product": "0a4ea4e5bc9fd79637a7d0d2a854fced425a0906aa36b09c040cf8f3e41f8b65",
+  "locks": [
+    {
+      "lesson": 1,
+      "L1": "a9cbed754bdd380466cb6ff537e909dcc5d3f29a95722f4af9023c2926e5cdfd",
+      "L2": "94a03288efa76647deacfe2db1ca35ca79c6163f7174488a61ba65cccd33af88",
+      "L3": "eea584df5c0d939e9fa869ac5d8041ec20a47aa69ff6938adf4e0685362e47ac",
+      "minor": 0,
+      "warning": 0
+    },
+    {
+      "lesson": 2,
+      "L1": "f6fee5faa91257fb7ab91586c508c6069286abbef61b79538186e8dd9d00f8b8",
+      "L2": "d716d082fe08239c0668252707181222e1c5a8d55ab075ce19f7321789d8066f",
+      "L3": "5e36ca0a8d8d70a2825bfdabfc0c234168a1ee3d71b808dc90fd2946b560e173",
+      "minor": 0,
+      "warning": 0
+    },
+    {
+      "lesson": 3,
+      "L1": "bde3012f4403266def71100ad26259f7930059bc5bd7eb3fa34af174d9457b66",
+      "L2": "df534279f3e875b6af4a27b11d0ad849b4d703df56e95827d2f10ea37dcf29d5",
+      "L3": "d6d3e4a809d9ba23d1402f76d102bc9dc3771509049b888fab8272dd7f0cc352",
+      "minor": 0,
+      "warning": 0
+    },
+    {
+      "lesson": 4,
+      "L1": "4a0747a5132c6a19267249c60dcc06fd584400c7c6ddb27d2f86e79d32378c44",
+      "L2": "1d3fbe9ed59273740fd68f84c83604ae80aec0b48b7728e584ef0216b8164c27",
+      "L3": "797057d24ccd4c42837c370309d3988ee4614f7eb5f532fbb502da4556b62378",
+      "minor": 0,
+      "warning": 0
+    }
+  ],
+  "chapter_I": "e90cb8fd9b888cdefea46bfd412858ba9ca03e8f121125d85338b7c145305984",
+  "production_readiness": "BLOCKED",
+  "production_blockers": [
+    "audit/branch-check.txt records ruleset POST and protection PUT HTTP 403. Readback protected=false. Repository administration must establish and verify protected history.",
+    "Reviewer and owner identities remain self-declared. Enforce independent identities on trusted infrastructure.",
+    "Git restore covers code and records only. An authorized durable book store and restore test are outstanding.",
+    "Bind final product to an actual stored artifact and review approval through verified identities before release."
+  ],
+  "branch_check": "9e8c814330634c4be40ffd1208d1e276438a92b64adfe84b5f32c9d66aaf445c"
+}
