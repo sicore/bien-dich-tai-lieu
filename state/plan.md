@@ -1,0 +1,2 @@
+# Nhiệm vụ P02–P10
+Áp dụng từng mã, đầu ra và tiêu chí trong ROADMAP.md theo thứ tự. Đầu vào là checkpoint trước và chính sách v1. Chỉ ghi mã trong scripts, tests, state, audit và hướng dẫn vận hành. Không sửa hồ sơ P00–P01. Từ P08 dùng bản làm việc riêng ngoài Git. Một bài hoạt động, tối đa ba lần mỗi lỗi. Ngắt khi mất toàn vẹn hoặc thiếu bằng chứng. Nhánh GitHub kiểm tra chỉ lưu mã quản trị và hồ sơ kiểm thử.
