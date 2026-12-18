@@ -1,0 +1,25 @@
+{
+  "lesson": 1,
+  "executor": "translation-team",
+  "auditor": "L2-independent",
+  "source": "3c24d4904b3ba244d2ca69aeafb565df2e7416a6d0d4ab2fdf1618e3116e0da2",
+  "product": "0a4ea4e5bc9fd79637a7d0d2a854fced425a0906aa36b09c040cf8f3e41f8b65",
+  "policy": "v1.0",
+  "time": "2026-12-18T04:45:54.457386+00:00",
+  "checks": {
+    "Q01": "R2 p9 paragraph 142 covers strategy and production line operations. All previously reviewed content retained.",
+    "Q02": "pp.6\u20139 sections I\u2013III, Explore, Further information, 2 Practice questions, Skills connection and Apply present.",
+    "Q03": "R2 para 141 and 145 match photoelectric materials and battery storage technologies. No remaining terminology issues identified in Lesson 1.",
+    "Q04": "pp.6\u20138 diagrams 1.1\u20131.5, 9 panels in 1.2 and cooking methods a/b in 1.5 match.",
+    "Q05": "No data tables or measured quantities in Lesson 1.",
+    "Q06": "No formulae. p.7 Faraday dates and discovery year match.",
+    "Q07": "R2 pp.6\u20138 render identical to earlier review. New p9 inspected with III.1, III.2 and exercise blocks intact.",
+    "Q08": "No earlier lesson locks. R2 changed paragraphs 141,142,145 only. Source digest unchanged."
+  },
+  "critical": 0,
+  "major": 0,
+  "minor": 0,
+  "warning": 0,
+  "exceptions": [],
+  "tickets": []
+}
