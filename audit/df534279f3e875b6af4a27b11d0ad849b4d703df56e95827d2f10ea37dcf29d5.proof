@@ -1,0 +1,26 @@
+{
+  "lesson": 3,
+  "executor": "translation-team",
+  "auditor": "L2-independent",
+  "source": "3c24d4904b3ba244d2ca69aeafb565df2e7416a6d0d4ab2fdf1618e3116e0da2",
+  "product": "0a4ea4e5bc9fd79637a7d0d2a854fced425a0906aa36b09c040cf8f3e41f8b65",
+  "policy": "v1.0",
+  "time": "2026-12-18T04:48:55.135230+00:00",
+  "checks": {
+    "Q01": "pp.17\u201321, paragraphs 248\u2013361. Three objectives, three exploration prompts, generator construction, both connections, worked example, four practice questions and household application included.",
+    "Q02": "Sections I\u2013III, single- and three-phase AC, sources and loads and balanced three-phase circuits in original sequence.",
+    "Q03": "EMF, angular frequency, peak and RMS, star and delta, line and phase used consistently.",
+    "Q04": "Figures 3.1\u20133.8 appear in source order. Fig 3.7 has two rows with four circuits. Panel letters and directions, loads 1\u20133 on 3.8 match.",
+    "Q05": "No data table. A, V, ohms, rad/s, Hz, 60 W and 2.2 kW checked against source.",
+    "Q06": "p18 RMS, period, frequency, reactance and impedance formulae match. pp19\u201321 phase displacement and star/delta ratios retained. Verified DOCX subscripts and 380/50=7.6 A, line current 13.16 A.",
+    "Q07": "Checked all five rendered pages including four-panel Fig 3.7 and exercise labels on p.21. No clipping seen.",
+    "Q08": "Same R2 product hash as previous two lessons and unchanged P00 source."
+  },
+  "critical": 0,
+  "major": 0,
+  "minor": 0,
+  "warning": 0,
+  "exceptions": [],
+  "tickets": [],
+  "verdict": "PASS"
+}
