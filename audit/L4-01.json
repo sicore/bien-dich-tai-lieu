@@ -1,0 +1,32 @@
+{
+  "task": "P08-Chapter-I-L4-01",
+  "auditor": "governance-independent",
+  "policy": "v1.0",
+  "time": "2026-12-18T04:46:54.632129+00:00",
+  "revision": "96a0616",
+  "checkpoint": "5f5b89124130c4394ed469a43b698337557ac47d777c93ed356561ce54272145",
+  "inputs": {
+    "governance/decisions-v1.md": "cc3b1db0510a4619dfb14cad8426078624a9f54c8ee640ad8a96616d08e5c5dd",
+    "ROADMAP.md": "bb2aa00f35617adb3c9891d819f39058bcc6952a8322ccb5f891d7a55138af14",
+    "scripts/manage.py": "5a84f48f00fa39908f9ceaed72650f1dc390578ebf4373a87412337dc8803062",
+    "scripts/gate.py": "d2bb2a9f5860346b7a3b71cf0fb15fdff7178841b61fb80d5e5bc0f28c7ddcb7",
+    "scripts/flow.py": "7c0f61f738a8aa825d5d1f65f977ebc896d558291d33435f017959cba0dc6b2b",
+    "state/0011.json": "eea584df5c0d939e9fa869ac5d8041ec20a47aa69ff6938adf4e0685362e47ac",
+    "state/0013.json": "5f5b89124130c4394ed469a43b698337557ac47d777c93ed356561ce54272145",
+    "audit/P07.txt": "bfd52c571eca2ddd017e507d3225d6c4e871d086003118e1ebbfc959a1e19aee"
+  },
+  "scope": "Review through event 0013, lesson 2 pending. No content review.",
+  "verdict": "BLOCKED",
+  "tests": "7/7 existing tests pass. Chain replays. Lesson 1 rejection and subsequent independent lock recorded.",
+  "critical": [
+    "D04 D06 D10: phase 8 through 10 transition accepted audit/P02.txt when lesson counts matched. record and replay check hash only. Require replayable phase-specific evidence, chapter L4, final Gate 2 and explicit owner signoff.",
+    "D04 D06: validate(final=True) accepted identical source and product test log, all Q evidence equal to FAIL and actor IDs differing by trailing space. Pin source, require explicit verdict and policy, normalize and verify actor identities.",
+    "D03 D08: attempt() helper is disconnected from submit/reject. Integrate retry counters and role checks with live commands."
+  ],
+  "remaining": [
+    "D07 P03 Git restore verifies code and history only. No external textbook restoration verified.",
+    "D09 dashboard hardcodes Gate 2 and lacks chapter aggregation.",
+    "Rerun L4 after Lesson 2 and remediation."
+  ],
+  "owner": "No approval needed to repair existing controls. Owner approval required for external storage of book files, if pursued, and final release."
+}

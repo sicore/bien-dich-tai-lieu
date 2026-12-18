@@ -40,6 +40,16 @@ def execute(root, action, number, proof, source, product):
     require(state['active']==number and number, 'Inactive lesson')
     require(state['stage']==('WORK' if action=='submit' else 'REVIEW'), 'Unexpected stage')
     if action == 'submit':
+        require(proof.read_text().strip()=='translation-team', 'Submission role')
+        source_hash = json.loads((root/'audit/P00.json').read_bytes())['source']['sha256']
+        require(digest(source)==source_hash, 'Changed source')
+        prior = []
+        for path in sorted((root/'state').glob('*.json')):
+            event = json.loads(path.read_bytes())
+            if event['action']=='submit' and event['number']==number:
+                prior.append(json.loads((root/event['proof']).read_bytes())['product'])
+        require(len(prior)<3, 'Review budget exhausted')
+        require(digest(product) not in prior, 'No progress')
         data = json.dumps(dict(product=digest(product), source=digest(source),
                                executor=proof.read_text().strip())).encode()
     else:
@@ -48,6 +58,7 @@ def execute(root, action, number, proof, source, product):
         report = json.loads(data)
         latest = sorted((root/'state').glob('*.json'))[-1]
         submitted = json.loads((root/json.loads(latest.read_bytes())['proof']).read_bytes())
+        require(report['policy']=='v1.0' and report['time'].strip(), 'Review metadata')
         require(report['lesson']==number and all(report[k]==v for k,v in submitted.items()),
                 'Submission mismatch')
         validate(report,source,product)
@@ -67,7 +78,11 @@ def dashboard(root):
     target = next((line for line in plan.splitlines() if line.startswith(key)), 'END')
     return dict(state=state, checkpoint=head, target=target,
                 alert='Independent review required' if state['stage']=='REVIEW' else None,
-                gate2='UNVERIFIED')
+                chapters=[dict(end=n,locked=state['done']>=n,
+                               audit=(json.loads(path.read_bytes())['verdict'] if path.exists() else 'PENDING'))
+                          for n in (2,7,10,12,14,17,20,23,26)
+                          for path in [root/f'audit/chapter-{n}.json']],
+                gate2='PASS' if state['phase']>=10 else 'UNVERIFIED')
 
 
 if __name__ == '__main__':

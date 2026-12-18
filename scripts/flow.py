@@ -68,6 +68,7 @@ def replay(root=ROOT):
         proof = event['proof']
         if proof:
             require(digest(root/proof) == event['sha256'], 'Evidence changed')
+        evidence(root,event["action"],event["number"],proof,index)
         state = transition(state, event['action'], event['number'], proof)
         require(state == event['state'], 'State mismatch')
         previous = digest(path)
@@ -79,8 +80,55 @@ def record(action, number, proof, root=ROOT):
     index = len(list((root/"state").glob("*.json"))) + 1
     state, prev = replay(root)
     result = transition(state, action, number, proof)
+    evidence(root,action,number,proof,index)
     event = dict(previous=prev, action=action, number=number, proof=proof,
                  sha256=digest(root/proof) if proof else None, state=result,
                  time=datetime.now(timezone.utc).isoformat())
     store(root/'state', f'{index:04}.json', json.dumps(event, indent=2).encode())
     return result
+
+
+def evidence(root, action, number, proof, index):
+    if action == 'complete':
+        require(proof == f'audit/P{number:02}.txt', 'Wrong phase evidence')
+        result = (root/proof).read_text()
+        require('\nOK\n' in result and 'FAILED' not in result, 'No successful test run')
+        if number >= 8:
+            review = json.loads((root/f'audit/P{number:02}-approval.json').read_bytes())
+            require(review['result']=='PASS' and review['phase']==number
+                    and review['checkpoint']==digest(root/'state'/f'{index-1:04}.json')
+                    and review['L4'].strip(), 'Missing governance approval')
+            if number>=9:
+                from scripts.gate import review_checks
+                final = review['final_report']
+                require(review['gate2']=='PASS' and review['owner'].strip()
+                        and final['source']==json.loads((root/'audit/P00.json').read_bytes())['source']['sha256']
+                        and final['product']==review['product'] and final['verdict']=='PASS'
+                        and final['policy']=='v1.0', 'Release blocked')
+                review_checks(final, True)
+    if action == 'submit':
+        submitted = json.loads((root/proof).read_bytes())
+        require(submitted['source']==json.loads((root/'audit/P00.json').read_bytes())['source']['sha256'],
+                'Source mismatch')
+        prior = []
+        for i in range(1,index):
+            e = json.loads((root/'state'/f'{i:04}.json').read_bytes())
+            if e['action']=='submit' and e['number']==number:
+                prior.append(json.loads((root/e['proof']).read_bytes())['product'])
+        require(len(prior)<3 and submitted['product'] not in prior,'Retry blocked')
+    if action == 'lock':
+        from scripts.gate import review_checks
+        last = json.loads((root/'state'/f'{index-1:04}.json').read_bytes())
+        submitted = json.loads((root/last['proof']).read_bytes())
+        report = json.loads((root/proof).read_bytes())
+        require(last['action']=='submit' and report['lesson']==number
+                and report['policy']=='v1.0' and report['time'].strip()
+                and all(report[k]==v for k,v in submitted.items()), 'Bad evidence')
+        require(report['auditor']=='L2-independent' and report['executor']=='translation-team',
+                'Unexpected role')
+        review_checks(report)
+    if action=='start' and number in (3,8,11,13,15,18,21,24):
+        l4 = json.loads((root/f'audit/chapter-{number-1}.json').read_bytes())
+        require(l4['checkpoint']==digest(root/'state'/f'{index-1:04}.json')
+                and l4['verdict']=='PASS' and l4['auditor']=='governance-independent',
+                'Chapter blocked')

@@ -1,0 +1,25 @@
+{
+  "lesson": 2,
+  "executor": "translation-team",
+  "auditor": "L2-independent",
+  "source": "3c24d4904b3ba244d2ca69aeafb565df2e7416a6d0d4ab2fdf1618e3116e0da2",
+  "product": "0a4ea4e5bc9fd79637a7d0d2a854fced425a0906aa36b09c040cf8f3e41f8b65",
+  "policy": "v1.0",
+  "time": "2026-12-18T04:46:43.903356+00:00",
+  "checks": {
+    "Q01": "Compared source pages 10\u201314 and DOCX paragraphs 153\u2013223. Five occupations with all four descriptors, practice items A B C D E G and recruitment notice with six tasks, five requirements and working hours retained.",
+    "Q02": "Intro, Explore, sections I\u2013V, Practice, Apply in source order. Section II continues onto p12 correctly.",
+    "Q03": "Distinct roles of engineer, technician, and worker and their relevant vocational levels preserved. MV and LV described correctly.",
+    "Q04": "p10 figures 2.1 and 2.2 with five jobs labelled a\u2013e and English identifications match.",
+    "Q05": "No data table. p14 three years minimum and Monday\u2013Friday hours retained.",
+    "Q06": "No mathematical formulae in source pages 10\u201314.",
+    "Q07": "Rendered R2 pages 10\u201314 compared visually, no clipping or unexpected page breaks.",
+    "Q08": "Product SHA-256 matches previous Lesson 1 reviewed file. Source SHA-256 unchanged."
+  },
+  "critical": 0,
+  "major": 0,
+  "minor": 0,
+  "warning": 0,
+  "exceptions": [],
+  "tickets": []
+}

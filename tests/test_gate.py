@@ -11,7 +11,7 @@ class Gates(unittest.TestCase):
                  checks={f'Q{i:02}':'example' for i in range(1,9)},
                  critical=0, major=0, minor=0, warning=0, exceptions=[], tickets=[])
         validate(r,p,p,True)
-        for change in [dict(product='x'),dict(auditor='A'),dict(major=1),
+        for change in [dict(checks={'Q01':'FAIL'}),dict(auditor='A '),dict(product='x'),dict(auditor='A'),dict(major=1),
                        dict(critical=1),dict(checks={}),dict(minor=4),dict(warning=1)]:
             self.assertRaises((ValueError,KeyError),validate,r|change,p,p)
         r.update(minor=3,tickets=['1','2','3'])
@@ -49,13 +49,23 @@ class Gates(unittest.TestCase):
             for p in (root/'state').glob('*.json'):
                 p.unlink()
             for i in range(2,8):
-                record('complete',i,'audit/P02.txt',root)
+                record('complete',i,f'audit/P{i:02}.txt',root)
             run(root,'start',1)
             self.assertRaises(ValueError,run,root,'start',2)
             attempt(root,'tables','row',b'1')
             self.assertRaises(ValueError,attempt,root,'tables','row',b'1')
             file=root/'AGENTS.md'
-            run(root,'submit',1,file,file,file)
+            identity = root/'executor'
+            identity.write_text('translation-team')
+            self.assertRaises(ValueError,run,root,'submit',1,identity,file,file)
+            import json
+            baseline = root/'audit/P00.json'
+            config = json.loads(baseline.read_bytes())
+            config['source']['sha256'] = digest(file)
+            baseline.write_text(json.dumps(config))
+            hashes = root/'audit/P01.sha256'
+            hashes.write_text(hashes.read_text().replace(digest(ROOT/'audit/P00.json'),digest(baseline)))
+            run(root,'submit',1,identity,file,file)
             self.assertTrue(dashboard(root)['alert'])
             file.write_text('changed')
             self.assertRaises(ValueError,dashboard,root)

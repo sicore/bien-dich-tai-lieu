@@ -1,0 +1,14 @@
+{
+  "previous": "eea584df5c0d939e9fa869ac5d8041ec20a47aa69ff6938adf4e0685362e47ac",
+  "action": "start",
+  "number": 2,
+  "proof": null,
+  "sha256": null,
+  "state": {
+    "phase": 8,
+    "active": 2,
+    "done": 1,
+    "stage": "WORK"
+  },
+  "time": "2026-12-18T04:46:08.080389+00:00"
+}
