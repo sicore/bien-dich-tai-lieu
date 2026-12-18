@@ -42,3 +42,45 @@ def transition(state, action, number, proof=None):
         if action == 'lock':
             s.update(done=number, active=None)
     return s
+
+
+def store(directory, name, data):
+    import tempfile
+    import os
+    directory.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(dir=directory, delete=False) as f:
+        f.write(data)
+        f.flush()
+        os.fsync(f.fileno())
+    try:
+        os.link(f.name, directory / name)
+    finally:
+        Path(f.name).unlink()
+
+
+def replay(root=ROOT):
+    state = initial()
+    previous = None
+    for index, path in enumerate(sorted((root/'state').glob('*.json')), 1):
+        event = json.loads(path.read_bytes())
+        require(path.name == f'{index:04}.json' and event['previous'] == previous,
+                'Checkpoint chain broken')
+        proof = event['proof']
+        if proof:
+            require(digest(root/proof) == event['sha256'], 'Evidence changed')
+        state = transition(state, event['action'], event['number'], proof)
+        require(state == event['state'], 'State mismatch')
+        previous = digest(path)
+    return state, previous
+
+
+def record(action, number, proof, root=ROOT):
+    from datetime import datetime, timezone
+    state, prev = replay(root)
+    result = transition(state, action, number, proof)
+    event = dict(previous=prev, action=action, number=number, proof=proof,
+                 sha256=digest(root/proof) if proof else None, state=result,
+                 time=datetime.now(timezone.utc).isoformat())
+    index = len(list((root/'state').glob('*.json'))) + 1
+    store(root/'state', f'{index:04}.json', json.dumps(event, indent=2).encode())
+    return result

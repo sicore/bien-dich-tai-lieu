@@ -1,0 +1,14 @@
+{
+  "previous": null,
+  "action": "complete",
+  "number": 2,
+  "proof": "audit/P02.txt",
+  "sha256": "8ad32e469bca0295fdb66877da92a51554a49dd174210bb1dd34d9b16704ce6f",
+  "state": {
+    "phase": 3,
+    "active": null,
+    "done": 0,
+    "stage": "READY"
+  },
+  "time": "2026-12-18T04:43:26.020957+00:00"
+}
