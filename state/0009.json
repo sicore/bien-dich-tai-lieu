@@ -1,0 +1,14 @@
+{
+  "previous": "e0d0b2fa56d5c87af2151dc3d918e9fce898884628d5441b873f99c1dc4943eb",
+  "action": "reject",
+  "number": 1,
+  "proof": "audit/4d6a05f04f53f47e6465185024497b8807d6fadd1be89faf4c46af9317dc1b98.proof",
+  "sha256": "4d6a05f04f53f47e6465185024497b8807d6fadd1be89faf4c46af9317dc1b98",
+  "state": {
+    "phase": 8,
+    "active": 1,
+    "done": 0,
+    "stage": "WORK"
+  },
+  "time": "2026-12-18T04:45:44.559067+00:00"
+}

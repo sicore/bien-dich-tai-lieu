@@ -1,0 +1,25 @@
+{
+  "lesson": 1,
+  "executor": "translation-team",
+  "auditor": "L2-independent",
+  "source": "3c24d4904b3ba244d2ca69aeafb565df2e7416a6d0d4ab2fdf1618e3116e0da2",
+  "product": "b693fefcb17a6a77c942cbc2a1f421c0ba6720d92ac224d965c2f207552dcf7d",
+  "policy": "v1.0",
+  "time": "2026-12-18T04:45:20.090728+00:00",
+  "checks": {
+    "Q01": "p.9 III.1 bullet 4, DOCX p142 omits production line execution level and adds operating mode. Critical.",
+    "Q02": "pp.6\u20139 sections I\u2013III, Explore, Further information, 2 Practice questions, Skills connection and Apply present.",
+    "Q03": "p.9 III.1 bullet 3 photoconductors narrows photoelectric materials, III.2 bullet 2 energy storage technologies omits battery specificity. Two major terminology issues.",
+    "Q04": "pp.6\u20138 diagrams 1.1\u20131.5, 9 panels in 1.2 and cooking methods a/b in 1.5 match.",
+    "Q05": "No data tables or measured quantities in Lesson 1.",
+    "Q06": "No formulae. p.7 Faraday dates and discovery year match.",
+    "Q07": "Rendered PDF pp.6\u20139 inspected side by side. No overflow.",
+    "Q08": "No earlier lesson locks. Source and draft SHA-256 fingerprints match P00."
+  },
+  "critical": 1,
+  "major": 2,
+  "minor": 0,
+  "warning": 0,
+  "exceptions": [],
+  "tickets": []
+}

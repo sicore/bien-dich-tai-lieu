@@ -76,11 +76,11 @@ def replay(root=ROOT):
 
 def record(action, number, proof, root=ROOT):
     from datetime import datetime, timezone
+    index = len(list((root/"state").glob("*.json"))) + 1
     state, prev = replay(root)
     result = transition(state, action, number, proof)
     event = dict(previous=prev, action=action, number=number, proof=proof,
                  sha256=digest(root/proof) if proof else None, state=result,
                  time=datetime.now(timezone.utc).isoformat())
-    index = len(list((root/'state').glob('*.json'))) + 1
     store(root/'state', f'{index:04}.json', json.dumps(event, indent=2).encode())
     return result

@@ -20,12 +20,25 @@ def attempt(directory, role, task, payload):
 
 
 def run(root, action, number, proof=None, source=None, product=None):
+    import fcntl
+    import os
+    fd = os.open(root/'state', os.O_RDONLY)
+    try:
+        fcntl.flock(fd, fcntl.LOCK_EX)
+        return execute(root, action, number, proof, source, product)
+    finally:
+        os.close(fd)
+
+
+def execute(root, action, number, proof, source, product):
     check(root)
     state, _ = replay(root)
     require(state['phase'] in (8,9), 'Outside pilot or production')
     if action == 'start':
         return record(action,number,None,root)
     require(action in ('submit','reject','lock') and proof and proof.is_file(), 'Evidence')
+    require(state['active']==number and number, 'Inactive lesson')
+    require(state['stage']==('WORK' if action=='submit' else 'REVIEW'), 'Unexpected stage')
     if action == 'submit':
         data = json.dumps(dict(product=digest(product), source=digest(source),
                                executor=proof.read_text().strip())).encode()
