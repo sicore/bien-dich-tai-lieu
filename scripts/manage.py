@@ -44,3 +44,29 @@ def run(root, action, number, proof=None, source=None, product=None):
         store(root/'audit',Path(path).name,data)
     require((root/path).read_bytes()==data,'Changed evidence')
     return record(action,number,path,root)
+
+
+def dashboard(root):
+    check(root)
+    state, head = replay(root)
+    plan = (root/'ROADMAP.md').read_text()
+    key = f"| P{state['phase']:02} |"
+    target = next((line for line in plan.splitlines() if line.startswith(key)), 'END')
+    return dict(state=state, checkpoint=head, target=target,
+                alert='Independent review required' if state['stage']=='REVIEW' else None,
+                gate2='UNVERIFIED')
+
+
+if __name__ == '__main__':
+    cli = argparse.ArgumentParser()
+    cli.add_argument('action',choices=['status','start','submit','reject','lock'])
+    cli.add_argument('lesson',nargs='?',type=int)
+    for field in ('proof','source','product'):
+        cli.add_argument('--'+field,type=Path)
+    args = cli.parse_args()
+    try:
+        if args.action!='status':
+            run(ROOT,args.action,args.lesson,args.proof,args.source,args.product)
+        print(json.dumps(dashboard(ROOT),ensure_ascii=False,indent=2))
+    except (OSError,TypeError,AttributeError,ValueError,KeyError) as e:
+        cli.exit(1, f'ALERT: {e}\n')

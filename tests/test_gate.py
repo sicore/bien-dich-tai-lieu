@@ -28,3 +28,9 @@ class Gates(unittest.TestCase):
             for i in range(3):
                 attempt(p,'integration','docx',bytes([i]))
             self.assertRaises(ValueError, attempt,p,'integration','docx',b'4')
+
+    def test_dashboard(self):
+        from scripts.manage import dashboard, ROOT
+        from scripts.flow import replay
+        self.assertEqual(dashboard(ROOT)['state'],replay()[0])
+        self.assertEqual(dashboard(ROOT)['gate2'],'UNVERIFIED')
