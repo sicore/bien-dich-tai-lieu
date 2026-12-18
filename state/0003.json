@@ -1,0 +1,14 @@
+{
+  "previous": "46691c44e92601e164c2f976c795c48f0754315290c80ccf9acf4628375887fc",
+  "action": "complete",
+  "number": 4,
+  "proof": "audit/P04.txt",
+  "sha256": "807f9905d454f81e4e6608e9092519164b8524fa65c77d29c897a14cee5f5e5d",
+  "state": {
+    "phase": 5,
+    "active": null,
+    "done": 0,
+    "stage": "READY"
+  },
+  "time": "2026-12-18T04:43:45.887983+00:00"
+}

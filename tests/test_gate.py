@@ -17,3 +17,14 @@ class Gates(unittest.TestCase):
         r.update(minor=3,tickets=['1','2','3'])
         validate(r,p,p)
         self.assertRaises(ValueError,validate,r,p,p,True)
+
+    def test_permissions(self):
+        from scripts.manage import attempt
+        from tempfile import TemporaryDirectory
+        with TemporaryDirectory() as tmp:
+            p = Path(tmp)
+            for task in ['docx','../escape']:
+                self.assertRaises(ValueError, attempt,p,'audit',task,b'x')
+            for i in range(3):
+                attempt(p,'integration','docx',bytes([i]))
+            self.assertRaises(ValueError, attempt,p,'integration','docx',b'4')
