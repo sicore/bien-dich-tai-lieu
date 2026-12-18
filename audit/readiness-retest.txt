@@ -1,0 +1,16 @@
+test_lesson (test_flow.Workflow.test_lesson) ... ok
+test_order (test_flow.Workflow.test_order) ... ok
+test_recovery (test_flow.Workflow.test_recovery) ... ok
+test_wrong_phase (test_flow.Workflow.test_wrong_phase) ... ok
+test_dashboard (test_gate.Gates.test_dashboard) ... ok
+test_interruption (test_gate.Gates.test_interruption) ... ok
+test_limits (test_gate.Gates.test_limits) ... ok
+test_permissions (test_gate.Gates.test_permissions) ... ok
+test_l4 (test_pilot.Pilot.test_l4) ... ok
+test_no_production_without_readiness (test_pilot.Pilot.test_no_production_without_readiness) ... ok
+test_pilot_locks (test_pilot.Pilot.test_pilot_locks) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.092s
+
+OK

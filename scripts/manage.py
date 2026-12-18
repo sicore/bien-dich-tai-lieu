@@ -83,8 +83,8 @@ def dashboard(root):
             evidence(root,'start',5,None,len(list((root/'state').glob('*.json')))+1)
         except (ValueError,KeyError,OSError):
             blockers = json.loads((root/'audit/P08-approval.json').read_bytes())['production_blockers']
-            state['stage']='BLOCKED'
-    return dict(state=state, checkpoint=head, target=target, blockers=blockers,
+    readiness = 'BLOCKED' if blockers else state['stage']
+    return dict(state=state, checkpoint=head, target=target, readiness=readiness, blockers=blockers,
                 alert='Production blocked' if blockers else 'Independent review required' if state['stage']=='REVIEW' else None,
                 chapters=[dict(end=n,locked=state['done']>=n,
                                audit=(json.loads(path.read_bytes())['verdict'] if path.exists() else 'PENDING'))
